@@ -26,3 +26,7 @@ In this sample, deeper bills tend to go with lower body mass across all birds an
 ## Source
 
 The CSV is the same file used in the FLORN demo. The measurements were collected by Kristen Gorman and Palmer Station LTER. The simplified dataset is distributed by Allison Horst, Alison Hill and Kristen Gorman under CC0. [Palmer Penguins data and citation](https://allisonhorst.github.io/palmerpenguins/)
+
+## License
+
+The walkthrough and reference results by FLORN are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see `LICENSE`. Please credit FLORN (H INNOV LLC), https://florn.ai. `penguins.csv` is not FLORN’s work and remains under CC0, as stated above.
