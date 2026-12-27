@@ -1,8 +1,25 @@
-# Reproduce the Palmer Penguins comparison in FLORN
+# Simpson’s paradox in a CSV: the Palmer penguins, group by group
 
-Give FLORN the original penguin measurements and let it explore the table. The published example asks whether the association between bill depth and body mass holds when the birds are grouped by species.
+Across 342 penguins, a deeper bill goes with a **lower** body mass. Within each of the three species, it goes with a **higher** one. This repository holds the CSV, the expected correlations, a short Python check and the steps to find the reversal with FLORN.
 
 [Interactive demo in English](https://florn.ai/demo/penguins?lang=en) · [Version française](https://florn.ai/fr/demo/manchots) · [Wersja polska](https://florn.ai/pl/demo/pingwiny) · [Watch the walkthrough](https://www.youtube.com/watch?v=uyEkZUap_GU)
+
+## Check it in Python
+
+```python
+import pandas as pd
+
+cols = ["bill_depth_mm", "body_mass_g"]
+df = pd.read_csv("penguins.csv").dropna(subset=cols)
+
+def spearman(g):
+    ranks = g[cols].rank()
+    return ranks[cols[0]].corr(ranks[cols[1]])
+
+print("all", len(df), round(spearman(df), 6))
+for species, g in df.groupby("species"):
+    print(species, len(g), round(spearman(g), 6))
+```
 
 ## Run it in FLORN
 
@@ -21,7 +38,9 @@ The CSV has 344 rows. The calculation uses the 342 birds with both `bill_depth_m
 | Chinstrap | 68 | +0.579150 |
 | Gentoo | 123 | +0.755454 |
 
-In this sample, deeper bills tend to go with lower body mass across all birds and with higher body mass within each of the three species. The interactive demo shows both views of the same data.
+In this sample, deeper bills tend to go with lower body mass across all birds and with higher body mass within each of the three species. The interactive demo shows both views of the same data. A reversal describes the data. It does not say what causes what.
+
+For a second example with 8,000 simulated hospital admissions and five severity groups, see [How to detect Simpson’s paradox in a CSV](https://florn.ai/use-cases/simpsons-paradox-hospital-example).
 
 ## Source
 
